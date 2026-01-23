@@ -6,10 +6,11 @@ const updateServiceController = require("./update/update.controller")
 const deleteServiceController = require("./destroy/destroy.controller")
 const detailsServiceController = require("./details/details.controller")
 const trackVisit = require("../middleware/tackVisit/visits")
+const authMiddleware = require("../middleware/auth/middleware")
 
 const servicesRoute = express.Router()
 
-servicesRoute.get("/all", trackVisit, allServicesController)
+servicesRoute.get("/all", authMiddleware, trackVisit, allServicesController)
 servicesRoute.get("/details/:id", trackVisit, detailsServiceController)
 
 servicesRoute.post("/add", upload.fields([{ name: "image", maxCount: 1 }]), addServiceController)

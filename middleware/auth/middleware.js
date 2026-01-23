@@ -1,40 +1,40 @@
-import jwt from "jsonwebtoken"
-import responses from "../../messages/responses.js"
-import User from "../../databases/model/tables/users.model.js"
+const jwt = require("jsonwebtoken")
+const responses = require("../../messages/responses")
+require("dotenv").config()
 
-const authMiddleware = async (req, res, next) => {
-  try {
+function authMiddleware(req, res, next) {
+    try {
+        // 1️⃣ Récupérer le token depuis le header
+        const authHeader = req.headers.authorization
 
-    const authHeader = req.headers.authorization
+        if (!authHeader) {
+            return res.status(responses.UNAUTHORIZED).json({
+                success: false,
+                message: "Accès refusé. Token manquant."
+            })
+        }
+        const token = authHeader.split(" ")[1]
 
-    if (!authHeader || !authHeader.startsWith("Bearer ")) {
-      return res.status(responses.UNAUTHORIZED).json({
-        success: false,
-        message: "Accès refusé. Token manquant."
-      })
+        if (!token) {
+            return res.status(responses.UNAUTHORIZED).json({
+                success: false,
+                message: "Token invalide."
+            })
+        }
+
+        // 2️⃣ Vérifier le token
+        const decoded = jwt.verify(token, process.env.TOKEN_SECRETE_KEY)
+        req.user = decoded
+
+        next()
+
+    } catch (error) {
+        return res.status(responses.UNAUTHORIZED).json({
+            success: false,
+            message: "Token expiré ou invalide.",
+            error: error.message
+        })
     }
-
-    const token = authHeader.split(" ")[1]
-
-    const decoded = jwt.verify(token, process.env.JWT_SECRET)
-    const user = await User.findByPk(decoded.id)
-
-    if (!user) {
-      return res.status(responses.UNAUTHORIZED).json({
-        success: false,
-        message: "Utilisateur non valide."
-      })
-    }
-    req.user = user
-
-    next()
-
-  } catch (error) {
-    return res.status(responses.UNAUTHORIZED).json({
-      success: false,
-      message: "Token invalide ou expiré."
-    })
-  }
 }
 
-export default authMiddleware
+module.exports = authMiddleware
