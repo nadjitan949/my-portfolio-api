@@ -15,6 +15,7 @@ const interestRoute = require("./tbl_interests/interest.routes")
 const statRoute = require("./tbl_stats/stat.routes")
 const visitRoute = require("./tbl_visits/visit.routes")
 const accountRoute = require("./my_dashboard/account.route")
+const chatboxRoute = require("./tbl_chats/chatbox.routes")
 
 const appRoute = express.Router()
 
@@ -34,5 +35,6 @@ appRoute.use("/interests", interestRoute)
 appRoute.use("/stats", statRoute)
 appRoute.use("/visits" , visitRoute)
 appRoute.use("/me", accountRoute)
+appRoute.use("/chatbox", chatboxRoute)
 
 module.exports = appRoute

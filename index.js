@@ -13,7 +13,9 @@ const Collab = require("./databases/model/tables/collabs.model")
 const Message = require("./databases/model/tables/messages.model")
 const Visit = require("./databases/model/tables/visits.model")
 const Me = require("./databases/model/tables/me.model")
+const Chatbox = require("./databases/model/tables/chats.model")
 require("dotenv").config()
+
 
 const app = express()
 const port = process.env.PORT || 5000

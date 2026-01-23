@@ -1,17 +1,23 @@
 const askGroq = require("../../bot/askGroq")
+const Chatbox = require("../../databases/model/tables/chats.model")
 const responses = require("../../messages/responses")
 
 async function chatService(req, res) {
     try {
-        const { message, sessionId } = req.body // récupère le message + sessionId (si fourni)
+        const { message, sessionId } = req.body
 
-        // Appel à askGroq avec mémoire temporaire
         const result = await askGroq(message, sessionId)
+
+        await Chatbox.create({
+            sessionId: sessionId ? sessionId : result.sessionId,
+            question: message,
+            response: result.response
+        })
 
         return res.status(responses.OK).json({
             success: true,
-            response: result.response, // la réponse du chatbot
-            sessionId: result.sessionId // renvoie le sessionId pour continuer la conversation
+            response: result.response, 
+            sessionId: result.sessionId,
         })
         
     } catch (error) {
