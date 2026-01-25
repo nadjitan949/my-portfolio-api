@@ -9,9 +9,9 @@ async function addUserService(req, res) {
         const { email } = req.body
         const user = await User.findOne({ where: { email } })
         if (user) {
-            return res.status(responses.CONFLICT).json({
+            return res.status(responses.OK).json({
                 success: false,
-                message: "Cet email est deja associer a un autre utilisateur."
+                message: "Cet email est deja associé a un autre utilisateur."
             })
         }
 

@@ -10,7 +10,7 @@ const authMiddleware = require("../middleware/auth/middleware")
 
 const servicesRoute = express.Router()
 
-servicesRoute.get("/all", authMiddleware, trackVisit, allServicesController)
+servicesRoute.get("/all", trackVisit, allServicesController)
 servicesRoute.get("/details/:id", trackVisit, detailsServiceController)
 
 servicesRoute.post("/add", upload.fields([{ name: "image", maxCount: 1 }]), addServiceController)
