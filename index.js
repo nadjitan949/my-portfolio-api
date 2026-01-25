@@ -34,8 +34,8 @@ async function connection() {
         sequelize.authenticate()
         console.log("Connexion réussie")
 
-        sequelize.sync({ alter: true })
-        console.log("Base de donnée sychronisé")
+        sequelize.sync()
+        console.log("Base de donnée synchronisé")
     } catch (error) {
         console.log("Une erreur s'est produite: ", error)
     }

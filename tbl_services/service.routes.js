@@ -11,10 +11,10 @@ const authMiddleware = require("../middleware/auth/middleware")
 const servicesRoute = express.Router()
 
 servicesRoute.get("/all", trackVisit, allServicesController)
-servicesRoute.get("/details/:id", trackVisit, detailsServiceController)
+servicesRoute.get("/details/:id", trackVisit, authMiddleware, detailsServiceController)
 
 servicesRoute.post("/add", upload.fields([{ name: "image", maxCount: 1 }]), addServiceController)
-servicesRoute.put("/update/:id", upload.fields([{ name: "image", maxCount: 1 }]), updateServiceController)
-servicesRoute.delete("/delete/:id", deleteServiceController)
+servicesRoute.put("/update/:id", upload.fields([{ name: "image", maxCount: 1 }]), authMiddleware, updateServiceController)
+servicesRoute.delete("/delete/:id", authMiddleware, deleteServiceController)
 
 module.exports = servicesRoute

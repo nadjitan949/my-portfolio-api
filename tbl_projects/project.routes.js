@@ -5,11 +5,12 @@ const allProjectController = require("./list/list.controller")
 const updateProjectController = require("./update/update.controller")
 const deleteProjectController = require("./destroy/destroy.controller")
 const detailsProjectController = require("./details/details.controller")
+const authMiddleware = require("../middleware/auth/middleware")
 
 const projectRoute = express.Router()
 
 projectRoute.get("/all", allProjectController)
-projectRoute.get("/details/:id", detailsProjectController)
+projectRoute.get("/details/:id", authMiddleware, detailsProjectController)
 
 projectRoute.post(
     "/add",
@@ -18,6 +19,7 @@ projectRoute.post(
         { name: "tabletteView", maxCount: 1 },
         { name: "mobileView", maxCount: 1 }
     ]),
+    authMiddleware,
     addProjectController
 )
 projectRoute.put("/update/:id",
@@ -26,8 +28,9 @@ projectRoute.put("/update/:id",
         { name: "tabletteView", maxCount: 1 },
         { name: "mobileView", maxCount: 1 }
     ]),
+    authMiddleware,
     updateProjectController
 )
-projectRoute.delete("/delete/:id", deleteProjectController)
+projectRoute.delete("/delete/:id", authMiddleware, deleteProjectController)
 
 module.exports = projectRoute
