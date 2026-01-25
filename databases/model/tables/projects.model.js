@@ -16,6 +16,10 @@ const Project = sequelize.define("Project",
         live: { type: DataTypes.STRING },
         github: { type: DataTypes.STRING },
 
+    },
+    {
+        tableName: "projects",
+        timestamps: true
     }
 )
 

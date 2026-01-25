@@ -9,7 +9,14 @@ const Langage = sequelize.define("Langage",
     },
     {
         tableName: "languages",
-        timestamps: true
+        timestamps: true,
+        indexes: [
+            {
+                name: "uniq_language_name",
+                unique: true,
+                fields: ["name"]
+            },
+        ]
     }
 )
 

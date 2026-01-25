@@ -1,6 +1,6 @@
-const { DataTypes } = require("sequelize");
-const sequelize = require("../../connection/db");
-const { response } = require("express");
+const { DataTypes } = require("sequelize")
+const sequelize = require("../../connection/db")
+const { response } = require("express")
 
 const Chatbox = sequelize.define("Chatbox", 
     {
@@ -11,8 +11,15 @@ const Chatbox = sequelize.define("Chatbox",
     },
     {
         tableName: "chatbox",
-        timestamps: true
+        timestamps: true,
+        indexes: [
+            {
+                name: "idx_session_id",
+                fields: ["sessionId"]
+            }
+        ]
     }
+    
 )
 
 module.exports = Chatbox

@@ -11,7 +11,7 @@ const Message = sequelize.define("Message",
     },
     {
         tableName: "messages",
-        timestamps: true
+        timestamps: true,
     }
 )
 

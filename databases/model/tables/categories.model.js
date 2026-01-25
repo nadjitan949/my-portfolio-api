@@ -7,6 +7,17 @@ const Category = sequelize.define("Category",
         name: { type: DataTypes.STRING, allowNull: false },
         icone: { type: DataTypes.STRING },
         active: { type: DataTypes.BOOLEAN, defaultValue: false }
+    },
+    {
+        tableName: "categories",
+        timestamps: true,
+        indexes: [
+            {
+                name: "uniq_category_name",
+                unique: true,
+                fields: ["name"]
+            },
+        ]
     }
 )
 

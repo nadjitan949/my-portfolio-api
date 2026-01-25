@@ -8,6 +8,17 @@ const Skill = sequelize.define("Skill",
         image: { type: DataTypes.JSON },
         level: { type: DataTypes.ENUM("debutant", "intermediaire", "avance" ,"maitrise", "expert") },
         description: { type: DataTypes.TEXT, allowNull: false }
+    },
+    {
+        tableName: "skills",
+        timestamps: true,
+        indexes: [
+            {
+                name: "idx_skills_name",
+                unique: true,
+                fields: ["name"]
+            },
+        ]
     }
 )
 

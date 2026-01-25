@@ -11,7 +11,13 @@ const Interest = sequelize.define("Interest",
     },
     {
         tableName: "interests",
-        timestamps: true
+        timestamps: true,
+        indexes: [
+            {
+                name: "idx_serviceId",
+                fields: ["serviceId"]
+            },
+        ]
     }
 )
 

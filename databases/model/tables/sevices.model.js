@@ -11,7 +11,14 @@ const Service = sequelize.define("Service",
     },
     {
         tableName: "services",
-        timestamps: true
+        timestamps: true,
+        indexes: [
+            {
+                name: "uniq_service_title",
+                unique: true,
+                fields: ["title"]
+            },
+        ]
     }
 )
 

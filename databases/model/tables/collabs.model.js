@@ -6,11 +6,18 @@ const Collab = sequelize.define("Collab",
         id: { type: DataTypes.INTEGER, primaryKey: true, allowNull: false, unique: true, autoIncrement: true },
         fullname: { type: DataTypes.STRING, allowNull: false },
         jobTitle: { type: DataTypes.STRING, allowNull: false },
-        link: { type: DataTypes.STRING }
+        link: { type: DataTypes.STRING, unique: true  },
     },
     {
         tableName: "collabs",
-        timestamps: true
+        timestamps: true,
+        indexes: [
+            {
+                name: "idx_link",
+                unique: true,
+                fields: ["link"]
+            },
+        ]
     }
 )
 

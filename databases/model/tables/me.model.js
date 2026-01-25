@@ -11,7 +11,14 @@ const Me = sequelize.define("Me",
     },
     {
         tableName: "me",
-        timestamps: true
+        timestamps: true,
+        indexes: [
+            {
+                name: "uniq_me_email",
+                unique: true,
+                fields: ["email"]
+            },
+        ]
     }
 )
 
