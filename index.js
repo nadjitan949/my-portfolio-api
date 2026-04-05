@@ -14,6 +14,8 @@ const Message = require("./databases/model/tables/messages.model")
 const Visit = require("./databases/model/tables/visits.model")
 const Me = require("./databases/model/tables/me.model")
 const Chatbox = require("./databases/model/tables/chats.model")
+const Cv = require("./databases/model/tables/cv.model")
+const path = require('path')
 require("dotenv").config()
 
 
@@ -26,6 +28,7 @@ app.use(cors({
 }))
 app.use(express.json())
 app.use(express.urlencoded({ extended: true }))
+app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
 app.use(appRoute)
 
 async function connection() {

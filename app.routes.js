@@ -17,6 +17,7 @@ const visitRoute = require("./tbl_visits/visit.routes")
 const accountRoute = require("./my_dashboard/account.route")
 const chatboxRoute = require("./tbl_chats/chatbox.routes")
 const verifyRoute = require("./vrify_token/verify.route")
+const cvRoute = require("./tbl_cv/upload.route")
 
 const appRoute = express.Router()
 
@@ -38,5 +39,6 @@ appRoute.use("/visits" , visitRoute)
 appRoute.use("/me", accountRoute)
 appRoute.use("/chatbox", chatboxRoute)
 appRoute.use("/verify", verifyRoute)
+appRoute.use("/cv", cvRoute)
 
 module.exports = appRoute
