@@ -16,6 +16,7 @@ const Me = require("./databases/model/tables/me.model")
 const Chatbox = require("./databases/model/tables/chats.model")
 const Cv = require("./databases/model/tables/cv.model")
 const path = require('path')
+const Background = require("./databases/model/tables/background.model")
 require("dotenv").config()
 
 
@@ -37,7 +38,7 @@ async function connection() {
         sequelize.authenticate()
         console.log("Connexion réussie")
 
-        sequelize.sync()
+        sequelize.sync({alter: true})
         console.log("Base de donnée synchronisé")
     } catch (error) {
         console.log("Une erreur s'est produite: ", error)

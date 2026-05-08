@@ -1,4 +1,3 @@
-
 const { Op } = require("sequelize");
 const Visit = require("../../databases/model/tables/visits.model");
 
