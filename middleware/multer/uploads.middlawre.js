@@ -1,3 +1,7 @@
+const multer = require("multer");
+const path = require("path");
+const fs = require("fs");
+
 const storage = multer.diskStorage({
     destination: (req, file, cb) => {
         const projectFields = ["computerView", "tabletteView", "mobileView"];
@@ -19,6 +23,8 @@ const storage = multer.diskStorage({
         if (file.fieldname === "computerView") prefix = "computer";
         if (file.fieldname === "tabletteView") prefix = "tablet";
         if (file.fieldname === "mobileView") prefix = "mobile";
+        if (file.fieldname === "image") prefix = "images"
+        if (file.fieldname === "icone") prefix = "laguages-icone"
 
         cb(null, `${prefix}-${uniqueSuffix}${path.extname(file.originalname)}`);
     }
@@ -28,7 +34,7 @@ const upload = multer({
     storage: storage,
     limits: { fileSize: 5 * 1024 * 1024 },
     fileFilter: (req, file, cb) => {
-        const projectFields = ["computerView", "tabletteView", "mobileView"];
+        const projectFields = ["computerView", "tabletteView", "mobileView", "icone", "image"];
 
         if (file.fieldname === "certifFile") {
             if (file.mimetype === "application/pdf") {
@@ -47,3 +53,5 @@ const upload = multer({
         }
     }
 });
+
+module.exports = upload;
