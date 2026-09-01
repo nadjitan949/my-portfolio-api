@@ -1,4 +1,5 @@
 const Collab = require("../../databases/model/tables/collabs.model")
+const cloudinary = require("../../config/cloudinary")
 const responses = require("../../messages/responses")
 
 async function addCollabService(req, res) {
@@ -14,7 +15,15 @@ async function addCollabService(req, res) {
             })
         }
 
-        const newCollab = await Collab.create(req.body)
+        let uploadedImage = null
+        if (req.files?.image?.[0]) {
+            const result = await cloudinary.uploader.upload(req.files.image[0].path, {
+                folder: "collabs"
+            })
+            uploadedImage = { url: result.secure_url, public_id: result.public_id }
+        }
+
+        const newCollab = await Collab.create({ ...req.body, image: uploadedImage })
 
         return res.status(responses.CREATED).json({
             success: true,

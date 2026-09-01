@@ -7,6 +7,7 @@ const Collab = sequelize.define("Collab",
         fullname: { type: DataTypes.STRING, allowNull: false },
         jobTitle: { type: DataTypes.STRING, allowNull: false },
         link: { type: DataTypes.STRING, unique: true  },
+        image: { type: DataTypes.JSON }
     },
     {
         tableName: "collabs",

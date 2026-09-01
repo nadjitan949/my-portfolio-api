@@ -1,4 +1,5 @@
 const Collab = require("../../databases/model/tables/collabs.model");
+const cloudinary = require("../../config/cloudinary");
 const responses = require("../../messages/responses");
 
 async function deleteCollabService(req, res) {
@@ -12,6 +13,10 @@ async function deleteCollabService(req, res) {
                 success: false,
                 message: "Collaborateur introuvable"
             })
+        }
+
+        if (collab.image?.public_id) {
+            await cloudinary.uploader.destroy(collab.image.public_id)
         }
 
         await collab.destroy()
